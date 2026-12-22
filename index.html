@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- تنظیمات سئو (SEO) -->
+    <title id="page-title">DrWebPro | طراح سایت فول‌استک و برنامه‌نویس تحت ویندوز</title>
+    <meta name="description" content="پورتفولیوی رسمی DrWebPro؛ متخصص طراحی سایت‌های فول‌استک، سئو، انیمیشن‌های سه‌بعدی وب و برنامه‌نویسی حرفه‌ای تحت ویندوز (C#, C++, ASP.NET, Python).">
+    <meta name="keywords" content="DrWebPro, طراحی سایت فول استک, برنامه نویس تحت ویندوز, پورتفولیو برنامه نویس, Full-Stack Developer, Windows Software Developer">
+    <meta name="author" content="DrWebPro">
+    <meta name="robots" content="index, follow">
+
+    <!-- تگ‌های Open Graph -->
+    <meta property="og:title" content="DrWebPro | Full-Stack Web & Windows Developer">
+    <meta property="og:description" content="نمایشگاه زنده نمونه‌کارهای طراحی سایت فول‌استک و نرم‌افزارهای تحت ویندوز.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/logo-drwebpro.png">
+
+    <!-- فونت‌های فارسی (Lalezar و Vazirmatn) و انگلیسی (Space Grotesk و Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Lalezar&family=Space+Grotesk:wght@500;700&family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <!-- اتصال به فایل استایل اصلی -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- هدر و نوار ناوبری -->
+    <header class="site-header">
+        <div class="header-container">
+            <a href="#home" class="brand-logo sound-click" aria-label="DrWebPro Home">
+                <img src="assets/logo-drwebpro.png" alt="لوگوی DrWebPro" class="logo-img" onerror="this.style.display='none'">
+                <span class="brand-text">DrWeb<span class="accent-text">Pro</span></span>
+            </a>
+
+            <nav class="desktop-nav" aria-label="منوی اصلی">
+                <a href="#home" class="nav-link sound-hover sound-click" data-i18n="nav_home">خانه</a>
+                <a href="#about" class="nav-link sound-hover sound-click" data-i18n="nav_about">درباره من و تخصص‌ها</a>
+                <a href="#portfolio" class="nav-link sound-hover sound-click" data-i18n="nav_portfolio">نمونه‌کارها</a>
+                <a href="#services" class="nav-link sound-hover sound-click" data-i18n="nav_services">خدمات</a>
+                <a href="#contact" class="nav-link sound-hover sound-click" data-i18n="nav_contact">تماس با من</a>
+            </nav>
+
+            <div class="header-controls">
+                <button id="sound-toggle" class="icon-btn sound-hover" aria-label="تغییر وضعیت صدا" title="صدا / Sound">
+                    <span id="sound-icon">🔊</span>
+                </button>
+                <button id="lang-toggle" class="lang-btn sound-hover sound-click" aria-label="تغییر زبان">EN</button>
+                <button id="mobile-menu-btn" class="hamburger-btn sound-click" aria-label="باز کردن منو" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- منوی موبایل -->
+    <div id="mobile-menu" class="mobile-menu-overlay" aria-hidden="true">
+        <nav class="mobile-nav">
+            <a href="#home" class="mobile-nav-link sound-click" data-i18n="nav_home">خانه</a>
+            <a href="#about" class="mobile-nav-link sound-click" data-i18n="nav_about">درباره من و تخصص‌ها</a>
+            <a href="#portfolio" class="mobile-nav-link sound-click" data-i18n="nav_portfolio">نمونه‌کارها</a>
+            <a href="#services" class="mobile-nav-link sound-click" data-i18n="nav_services">خدمات</a>
+            <a href="#contact" class="mobile-nav-link sound-click" data-i18n="nav_contact">تماس با من</a>
+        </nav>
+    </div>
+
+    <main>
+        <!-- ۱. خانه -->
+        <section id="home" class="hero-section scroll-section">
+            <div class="content-wrapper hero-content">
+                <p class="hero-badge" data-i18n="hero_badge">پورتفولیوی تعاملی و سه‌بعدی</p>
+                <h1 class="hero-title display-font">
+                    <span data-i18n="hero_title_1">تلفیق هنر</span>
+                    <span class="gradient-text" data-i18n="hero_title_2">وب فول‌استک</span>
+                    <br>
+                    <span data-i18n="hero_title_3">و قدرت برنامه‌نویسی تحت ویندوز</span>
+                </h1>
+                <p class="hero-subtitle" data-i18n="hero_subtitle">
+                    من DrWebPro هستم؛ خلق‌کننده وب‌سایت‌های مدرن، سریع و سئومحور و نرم‌افزارهای اختصاصی ویندوز با معماری تمیز و استاندارد جهانی.
+                </p>
+                <div class="hero-actions">
+                    <a href="#portfolio" class="btn btn-primary sound-hover sound-click" data-i18n="hero_cta_portfolio">مشاهده نمونه‌کارها</a>
+                    <a href="#contact" class="btn btn-outline sound-hover sound-click" data-i18n="hero_cta_contact">شروع همکاری</a>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <span data-i18n="scroll_hint">اسکرول کنید</span>
+                <div class="mouse-icon"></div>
+            </div>
+        </section>
+
+        <!-- ۲. درباره من و تخصص‌ها -->
+        <section id="about" class="about-section scroll-section">
+            <div class="content-wrapper">
+                <h2 class="section-title display-font" data-i18n="about_title">درباره من و تخصص‌ها</h2>
+                <p class="section-desc" data-i18n="about_desc">
+                    با بیش از ۱۰ سال سابقه کار و تدریس موفق در زمینه طراحی وب فول‌استک و برنامه‌نویسی تحت ویندوز، تمرکز من روی خلق نرم‌افزارهایی است که هم از نظر بصری چشم‌گیر باشند و هم از نظر فنی مقیاس‌پذیر و امن.
+                </p>
+                <div class="skills-grid">
+                    <article class="glass-card skill-card sound-hover">
+                        <div class="card-icon">🌐</div>
+                        <h3 class="card-title display-font" data-i18n="skill_web_title">طراحی وب فول‌استک</h3>
+                        <p class="card-text" data-i18n="skill_web_desc">ساخت رابط‌های کاربری واکنش‌گرا، انیمیشن‌های سه‌بعدی، بک‌اند قدرتمند و سئوی تکنیکال با بیش از یک دهه تجربه.</p>
+                        <ul class="tech-tags">
+                            <li>HTML5 / CSS3</li>
+                            <li>JavaScript (ES6+)</li>
+                            <li>React</li>
+                            <li>Node.js</li>
+                            <li>PHP</li>
+                            <li>Three.js &amp; GSAP</li>
+                        </ul>
+                    </article>
+
+                    <article class="glass-card skill-card sound-hover">
+                        <div class="card-icon">💻</div>
+                        <h3 class="card-title display-font" data-i18n="skill_win_title">برنامه‌نویسی تحت ویندوز و سیستم‌ها</h3>
+                        <p class="card-text" data-i18n="skill_win_desc">توسعه نرم‌افزارهای دسکتاپ سریع، امن و کاربردی و ابزارهای اتوماسیون با استانداردهای روز مهندسی نرم‌افزار.</p>
+                        <ul class="tech-tags">
+                            <li>C#</li>
+                            <li>ASP.NET</li>
+                            <li>C++</li>
+                            <li>Python</li>
+                            <li>SQL Server</li>
+                            <li>+10 Years Teaching</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ۳. نمونه‌کارها -->
+        <section id="portfolio" class="portfolio-section scroll-section">
+            <div class="content-wrapper">
+                <h2 class="section-title display-font" data-i18n="portfolio_title">نمونه‌کارهای منتخب</h2>
+                <p class="section-desc" data-i18n="portfolio_desc">
+                    گزیده‌ای از پروژه‌های وب و دسکتاپ که با تمرکز بر سرعت، امنیت و تجربه کاربری بی‌نقص طراحی شده‌اند.
+                </p>
+
+                <div class="filter-bar">
+                    <button class="filter-btn active sound-hover sound-click" data-filter="all" data-i18n="filter_all">همه پروژه‌ها</button>
+                    <button class="filter-btn sound-hover sound-click" data-filter="web" data-i18n="filter_web">وب فول‌استک</button>
+                    <button class="filter-btn sound-hover sound-click" data-filter="windows" data-i18n="filter_win">نرم‌افزار ویندوز</button>
+                </div>
+
+                <div class="portfolio-grid" id="portfolio-grid">
+                    <article class="glass-card project-card sound-hover" data-category="web">
+                        <div class="project-thumb thumb-gradient-1">
+                            <span class="project-category" data-i18n="cat_web">وب فول‌استک</span>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title display-font" data-i18n="proj1_title">فروشگاه هوشمند و سه‌بعدی</h3>
+                            <p class="project-text" data-i18n="proj1_desc">پلتفرم فروشگاهی با سرعت بارگذاری بالا، سبد خرید زنده و بهینه‌سازی کامل برای موتورهای جستجو.</p>
+                            <div class="project-tech">JS • Node.js • Three.js</div>
+                        </div>
+                    </article>
+
+                    <article class="glass-card project-card sound-hover" data-category="windows">
+                        <div class="project-thumb thumb-gradient-2">
+                            <span class="project-category" data-i18n="cat_win">نرم‌افزار ویندوز</span>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title display-font" data-i18n="proj2_title">سیستم جامع حسابداری و انبار</h3>
+                            <p class="project-text" data-i18n="proj2_desc">نرم‌افزار دسکتاپ تحت ویندوز با گزارش‌گیری لحظه‌ای، پشتیبانی از بارکدخوان و پایگاه‌داده SQL Server.</p>
+                            <div class="project-tech">C# • .NET • WPF • SQL</div>
+                        </div>
+                    </article>
+
+                    <article class="glass-card project-card sound-hover" data-category="web">
+                        <div class="project-thumb thumb-gradient-3">
+                            <span class="project-category" data-i18n="cat_web">وب فول‌استک</span>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title display-font" data-i18n="proj3_title">پرتال مدیریت کلینیک و نوبت‌دهی</h3>
+                            <p class="project-text" data-i18n="proj3_desc">سامانه آنلاین رزرو نوبت، پرونده الکترونیک و پنل مدیریت کاملاً واکنش‌گرا برای موبایل و دسکتاپ.</p>
+                            <div class="project-tech">HTML5 • CSS3 • API • SQL</div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ۴. خدمات -->
+        <section id="services" class="services-section scroll-section">
+            <div class="content-wrapper">
+                <h2 class="section-title display-font" data-i18n="services_title">خدمات من</h2>
+                <div class="services-grid">
+                    <div class="glass-card service-card sound-hover">
+                        <h3 class="card-title display-font" data-i18n="srv1_title">طراحی سایت اختصاصی</h3>
+                        <p class="card-text" data-i18n="srv1_desc">از سایت‌های معرفی شرکتی و پورتفولیو تا فروشگاه‌های اینترنتی با UI/UX منحصربه‌فرد و واکنش‌گرایی کامل.</p>
+                    </div>
+                    <div class="glass-card service-card sound-hover">
+                        <h3 class="card-title display-font" data-i18n="srv2_title">توسعه نرم‌افزار ویندوز</h3>
+                        <p class="card-text" data-i18n="srv2_desc">طراحی ابزارها و نرم‌افزارهای سازمانی مطابق با نیاز دقیق کسب‌وکار شما با پایداری و سرعت بالا.</p>
+                    </div>
+                    <div class="glass-card service-card sound-hover">
+                        <h3 class="card-title display-font" data-i18n="srv3_title">سئو و بهینه‌سازی</h3>
+                        <p class="card-text" data-i18n="srv3_desc">پیاده‌سازی اصول سئو تکنیکال، افزایش سرعت لود و آماده‌سازی سایت برای کسب رتبه‌های برتر گوگل.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ۵. تماس با من -->
+        <section id="contact" class="contact-section scroll-section">
+            <div class="content-wrapper contact-wrapper">
+                <div class="contact-info">
+                    <h2 class="section-title display-font" data-i18n="contact_title">آماده شروع یک پروژه فوق‌العاده هستید؟</h2>
+                    <p class="section-desc" data-i18n="contact_desc">
+                        فرم زیر را پر کنید یا از طریق گیت‌هاب و ایمیل با من در ارتباط باشید. پیام شما مستقیماً به سرور اختصاصی ارسال می‌شود.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://github.com/hoomanwebpro" target="_blank" rel="noopener" class="social-pill sound-hover sound-click">GitHub: hoomanwebpro</a>
+                        <a href="https://instagram.com/dr.webrp" target="_blank" rel="noopener" class="social-pill sound-hover sound-click">Instagram: @dr.webrp</a>
+                        <a href="mailto:hooman.salehy@gmail.com" class="social-pill sound-hover sound-click">hooman.salehy@gmail.com</a>
+                    </div>
+                </div>
+
+                <form id="contact-form" class="glass-card contact-form" novalidate>
+                    <div class="form-group">
+                        <label for="name" data-i18n="form_name">نام و نام خانوادگی</label>
+                        <input type="text" id="name" name="name" required placeholder="مثال: علی رضایی">
+                    </div>
+                    <div class="form-group">
+                        <label for="email" data-i18n="form_email">ایمیل</label>
+                        <input type="email" id="email" name="email" required placeholder="example@mail.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="message" data-i18n="form_message">توضیحات پروژه یا پیام شما</label>
+                        <textarea id="message" name="message" rows="4" required placeholder="..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary full-width sound-hover sound-click" data-i18n="form_submit">ارسال پیام</button>
+                    <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="content-wrapper footer-inner">
+            <p data-i18n="footer_copy">© ۱۴۰۵ تمامی حقوق برای DrWebPro محفوظ است.</p>
+        </div>
+    </footer>
+
+    <!-- کتابخانه‌های خارجی -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.3/howler.min.js"></script>
+
+    <!-- اسکریپت‌های اختصاصی پروژه -->
+    <script src="js/i18n.js"></script>
+    <script src="js/sound.js"></script>
+    <script src="js/three-scene.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
